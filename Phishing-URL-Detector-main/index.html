@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhishGuard — Phishing URL Detector</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Project Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ── ANIMATED BACKGROUND ── -->
+  <div class="bg-canvas">
+    <div class="grid-lines"></div>
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="radar-ring r1"></div>
+    <div class="radar-ring r2"></div>
+    <div class="radar-ring r3"></div>
+  </div>
+
+  <!-- ── MAIN CONTAINER ── -->
+  <div class="container">
+
+    <!-- HEADER -->
+    <header>
+      <div class="badge">
+        <span class="badge-dot"></span>
+        LIVE ANALYSIS ENGINE
+      </div>
+      <div class="logo">
+        <div class="shield-icon">
+          <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h1>PHISH<span>GUARD</span></h1>
+      </div>
+      <p class="tagline">Next-Generation Hybrid Phishing Detection &amp; URL Threat Analysis</p>
+    </header>
+
+    <!-- SINGLE URL SCANNER -->
+    <div class="scan-card">
+      <div class="input-row">
+        <div class="input-wrap">
+          <input
+            type="text"
+            id="urlInput"
+            class="url-input"
+            placeholder="https://suspicious-link.example.com/path..."
+            onkeydown="if(event.key==='Enter') checkURL()"
+          >
+          <i class="fa-solid fa-globe input-icon"></i>
+        </div>
+        <button class="scan-btn" id="scanBtn" onclick="checkURL()">
+          <i class="fa-solid fa-magnifying-glass" id="scanIcon"></i>
+          <div class="spinner" id="scanSpinner"></div>
+          <span id="scanBtnText">Analyze Link</span>
+        </button>
+      </div>
+      <div class="scan-progress" id="scanProgress">
+        <div class="scan-bar" id="scanBar"></div>
+      </div>
+    </div>
+
+    <!-- SINGLE URL RESULT OUTPUT -->
+    <div id="resultContainer"></div>
+
+    <!-- ENTERPRISE BULK SCANNER -->
+    <div class="enterprise-card">
+      <div class="enterprise-title">
+        <div class="e-icon"><i class="fa-solid fa-server"></i></div>
+        <div>
+          <h3>Enterprise Bulk Scanner</h3>
+          <p>Upload a .CSV or .TXT threat log for batch analysis</p>
+        </div>
+      </div>
+
+      <div
+        class="drop-zone"
+        id="dropZone"
+        ondragover="handleDragOver(event)"
+        ondragleave="handleDragLeave(event)"
+        ondrop="handleDrop(event)"
+      >
+        <input
+          type="file"
+          id="csvFileInput"
+          accept=".csv,.txt"
+          onchange="handleFileSelect(event)"
+        >
+        <i class="fa-solid fa-cloud-arrow-up drop-icon"></i>
+        <p class="drop-text" id="uploadStatusText">Drop file here or click to browse</p>
+        <p class="drop-sub">Supported: CSV, TXT — one URL per line or column</p>
+      </div>
+
+      <div class="file-preview" id="filePreview">
+        <div class="file-preview-icon">
+          <i class="fa-solid fa-file-lines"></i>
+        </div>
+        <span class="file-preview-name" id="fileName">—</span>
+        <span class="file-preview-size" id="fileSize"></span>
+        <button class="file-remove" onclick="removeFile()" title="Remove file">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <button class="batch-btn" id="batchRunBtn" onclick="uploadCSVFile()">
+        <i class="fa-solid fa-play"></i> Run Batch Scan
+      </button>
+
+      <!-- BULK SCAN RESULT OUTPUT -->
+      <div id="bulkResultContainer"></div>
+    </div>
+
+    <!-- STATS / METRICS ROW -->
+    <div class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-icon"><i class="fa-solid fa-database"></i></div>
+        <div class="metric-num">235K+</div>
+        <div class="metric-label">Dataset Base</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon"><i class="fa-solid fa-bolt"></i></div>
+        <div class="metric-num">&lt;200ms</div>
+        <div class="metric-label">Analysis Speed</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-icon"><i class="fa-solid fa-bullseye"></i></div>
+        <div class="metric-num">98.4%</div>
+        <div class="metric-label">Model Precision</div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="footer-logo">
+        <i class="fa-solid fa-shield-halved"></i>
+        <span>PHISHGUARD</span> — CSE Final Year Project
+      </div>
+      <p>Ramgovind Institute of Technology &nbsp;•&nbsp; Department of Computer Science &amp; Engineering</p>
+    </footer>
+
+  </div><!-- /.container -->
+
+  <!-- Project Script -->
+  <script src="script.js"></script>
+</body>
+</html>
